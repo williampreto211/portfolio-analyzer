@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Tracker — local-first investing dashboard</title>
+<meta name="description" content="A local-first portfolio tracker that pretends to be Bloomberg, free, on your Mac. 50+ pages of analytics, no login, no cloud, no data sharing.">
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --green: #0f9d58;
+  --bg: #0a0e1a;
+  --bg-card: #161b2e;
+  --border: rgba(255,255,255,0.08);
+  --text: #e6e9ef;
+  --text-soft: #a4abbb;
+  --text-muted: #6a7280;
+  --radius: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.hero {
+  text-align: center; padding: 100px 24px 80px;
+  background: radial-gradient(circle at 50% 0%, rgba(37,99,235,0.18), transparent 60%),
+              linear-gradient(180deg, var(--bg) 0%, var(--bg) 70%, var(--bg-card) 100%);
+}
+.hero .badge {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(15,157,88,0.12); color: var(--green);
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
+  margin-bottom: 24px; border: 1px solid rgba(15,157,88,0.25);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.1; margin-bottom: 18px;
+  background: linear-gradient(120deg, #fff 0%, #93c5fd 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero .sub {
+  font-size: 1.2rem; color: var(--text-soft); max-width: 640px;
+  margin: 0 auto 36px; line-height: 1.55;
+}
+.btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 14px 26px; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  transition: all 0.15s; cursor: pointer;
+}
+.btn-primary {
+  background: var(--primary); color: white;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.5); }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.04); }
+
+/* Stats strip */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px; padding: 40px 24px;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.stats .stat { text-align: center; }
+.stats .num {
+  font-size: 2.2rem; font-weight: 700; color: white;
+  letter-spacing: -0.02em; line-height: 1;
+}
+.stats .label {
+  font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.06em; margin-top: 6px; font-weight: 600;
+}
+
+/* Features */
+.section { padding: 80px 24px; }
+.section h2 {
+  font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+  text-align: center; margin-bottom: 12px;
+}
+.section .sub {
+  text-align: center; color: var(--text-soft); margin-bottom: 48px;
+  max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.feature {
+  background: var(--bg-card); padding: 28px; border-radius: var(--radius);
+  border: 1px solid var(--border); transition: transform 0.15s, border 0.15s;
+}
+.feature:hover { transform: translateY(-3px); border-color: var(--primary); }
+.feature .icon { font-size: 2rem; margin-bottom: 14px; }
+.feature h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.feature p { color: var(--text-soft); font-size: 0.92rem; }
+
+/* Install */
+.install {
+  background: var(--bg-card); padding: 50px 30px; border-radius: var(--radius);
+  border: 1px solid var(--border); text-align: center;
+  max-width: 760px; margin: 0 auto;
+}
+.install h3 { margin-bottom: 16px; font-size: 1.4rem; }
+.code-block {
+  background: #060914; padding: 16px 20px; border-radius: 8px;
+  font-family: "SF Mono", Monaco, Consolas, monospace;
+  font-size: 0.9rem; color: #93c5fd; text-align: left;
+  margin: 18px 0; overflow-x: auto;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.code-block .prompt { color: var(--text-muted); user-select: none; }
+
+/* Privacy badge */
+.privacy {
+  display: flex; gap: 20px; align-items: center; padding: 30px;
+  background: linear-gradient(135deg, rgba(15,157,88,0.08), rgba(37,99,235,0.06));
+  border: 1px solid rgba(15,157,88,0.2);
+  border-radius: var(--radius);
+  max-width: 760px; margin: 40px auto;
+}
+.privacy .emoji { font-size: 2.5rem; }
+.privacy h4 { color: var(--green); font-size: 1.1rem; margin-bottom: 4px; }
+.privacy p { color: var(--text-soft); font-size: 0.9rem; }
+
+/* Footer */
+footer {
+  padding: 50px 24px 30px; text-align: center; border-top: 1px solid var(--border);
+  color: var(--text-muted); font-size: 0.85rem;
+}
+footer a { color: var(--text-soft); margin: 0 10px; text-decoration: none; }
+footer a:hover { color: white; }
+footer .disclaimer {
+  max-width: 700px; margin: 18px auto 0;
+  font-size: 0.75rem; opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 60px 20px 50px; }
+  .section { padding: 50px 20px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <span class="badge">v1.0 — 100% local · 0 data sharing</span>
+    <h1>Portfolio Tracker</h1>
+    <p class="sub">A local-first investing dashboard that pretends to be Bloomberg. 50+ pages of analytics, earnings-aware buy/sell guidance, insider clusters, tax-smart rebalancing. Runs on your Mac. Free forever.</p>
+    <div class="btn-row">
+      <a href="#install" class="btn btn-primary">Get started →</a>
+      <a href="https://github.com/" class="btn btn-ghost">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat"><div class="num">50+</div><div class="label">Pages</div></div>
+    <div class="stat"><div class="num">35</div><div class="label">Modules</div></div>
+    <div class="stat"><div class="num">6</div><div class="label">Daily briefs</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">External servers</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">Local</div></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <h2>Real edge, not just charts</h2>
+    <p class="sub">Most retail tools give you a pie chart and a percentage. This gives you actionable signals based on what professional analysts actually look at.</p>
+    <div class="features">
+      <div class="feature"><div class="icon">🎯</div><h3>Action List</h3>
+        <p>Prioritized BUY/SELL/TRIM guidance with earnings-awareness, urgency stars, and suggested $ sizing. Updates throughout the trading day.</p>
+      </div>
+      <div class="feature"><div class="icon">👥</div><h3>Insider Clusters</h3>
+        <p>Flags holdings where ≥3 insiders bought in 30 days — one of the few statistically proven retail edges.</p>
+      </div>
+      <div class="feature"><div class="icon">📅</div><h3>Earnings Drift</h3>
+        <p>Historical post-earnings reaction stats per ticker. Know if RY typically gaps up or down on misses.</p>
+      </div>
+      <div class="feature"><div class="icon">🪞</div><h3>CDR Arbitrage</h3>
+        <p>Tracks Canadian Depositary Receipts vs underlying US prices — alerts on >0.5% spreads.</p>
+      </div>
+      <div class="feature"><div class="icon">🛑</div><h3>Drawdown Circuit Breaker</h3>
+        <p>Auto-locks new trades when you're down 8%+ in a week. Prevents revenge trading.</p>
+      </div>
+      <div class="feature"><div class="icon">💼</div><h3>Tax-Smart (Canadian)</h3>
+        <p>TFSA/RRSP/FHSA contribution-room tracker, asset-location recommendations, FIFO realized P&L with superficial-loss warnings.</p>
+      </div>
+      <div class="feature"><div class="icon">🌪</div><h3>Stress Test</h3>
+        <p>Re-run your current portfolio through 2008/2020/2022 historical crashes. See how much you'd have lost.</p>
+      </div>
+      <div class="feature"><div class="icon">📱</div><h3>iPhone PWA</h3>
+        <p>Add to Home Screen — looks/feels like a native app. Floating eye toggle blurs all $ amounts in public.</p>
+      </div>
+      <div class="feature"><div class="icon">🧠</div><h3>Smart Alerts</h3>
+        <p>macOS notifications + Telegram. Fires throughout the trading day on confluence signals. Pre-market, morning, closing, and Friday scorecard briefs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="privacy">
+      <div class="emoji">🔒</div>
+      <div>
+        <h4>No login. No cloud. No data sharing. Ever.</h4>
+        <p>The only network calls are to Yahoo Finance for stock prices (ticker symbols only). Your holdings, transactions, and journal stay on your Mac. Optional Anthropic Claude + Telegram integrations are off by default.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="container">
+    <div class="install">
+      <h3>Install in 60 seconds</h3>
+      <p style="color: var(--text-soft);">Requires macOS + Python 3.9+. Tested on macOS Sonoma + Sequoia.</p>
+      <div class="code-block">
+<span class="prompt">$</span> git clone https://github.com/yourname/portfolio-tracker.git<br>
+<span class="prompt">$</span> cd portfolio-tracker<br>
+<span class="prompt">$</span> bash setup.sh
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Sets up venv, installs deps, builds the macOS app, installs to ~/Applications, loads 3 LaunchAgents. Double-click the Desktop shortcut and you're live at <code>localhost:8501</code>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="https://github.com/">GitHub</a> ·
+    <a href="#install">Install</a> ·
+    <a href="#features">Features</a> ·
+    <a href="LICENSE">License (MIT)</a>
+    <p style="margin-top: 18px;">Built with Streamlit · Plotly · yfinance · ❤️</p>
+    <p class="disclaimer">⚠️ Not financial advice. All signals are mechanical rule-based outputs. Always do your own research before trading. The author accepts no liability for trading losses.</p>
+  </div>
+</footer>
+
+</body>
+</html>

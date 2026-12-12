@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  portfolio:
+    build: .
+    image: portfolio-tracker:latest
+    container_name: portfolio_tracker
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist all user data on host
+      - ./private:/app/private
+      - ./settings.json:/app/settings.json
+    restart: unless-stopped
+    environment:
+      # Optional: pass API keys via host env or .env file
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+# Run with:
+#   docker compose up -d
+# Stop with:
+#   docker compose down
+# Logs:
+#   docker compose logs -f portfolio

@@ -1,0 +1,17 @@
+# Core
+streamlit>=1.40,<2
+yfinance>=0.2.54
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+plotly>=5.20
+requests>=2.31
+qrcode>=7.4          # phone QR code in the sidebar
+
+# Optional
+anthropic>=0.40      # AI commentary (needs ANTHROPIC_API_KEY in .env)
+rumps>=0.4; sys_platform == "darwin"   # macOS menu-bar app
+pillow>=10           # gen_icons.py
+
+# Dev
+pytest>=8

@@ -1,0 +1,18 @@
+# Example custom indicator template — rename to YOUR_NAME.yml (no leading underscore) to activate.
+#
+# Available variables in 'formula':
+#   close, high, low, open, volume      — pandas Series
+#   sma_5, sma_10, sma_20, sma_50, sma_100, sma_200
+#   rsi_7, rsi_14, rsi_21
+#   std_5, std_10, std_20, std_50, std_100, std_200
+#   abs(), min(), max(), math, pd
+#
+# Formula must be a single Python expression that evaluates to a number or pandas Series.
+
+name: "Example: RSI x Trend"
+description: "Combines RSI with trend direction — multiplies RSI by sign of (sma50 - sma200)."
+formula: "rsi_14 * (1 if sma_50.iloc[-1] > sma_200.iloc[-1] else -1)"
+threshold_high: 70
+threshold_low: -70
+interpretation_high: "Overbought in uptrend — possible exhaustion"
+interpretation_low: "Oversold in downtrend — possible capitulation"

@@ -1,0 +1,11 @@
+ticker,shares,avg_cost,currency,name,sector
+AAPL,20,150.00,USD,Apple,Technology
+MSFT,10,300.00,USD,Microsoft,Technology
+NVDA,25,100.00,USD,NVIDIA,Technology
+AMZN,15,140.00,USD,Amazon,Consumer Cyclical
+JPM,10,160.00,USD,JPMorgan Chase,Financial Services
+JNJ,10,155.00,USD,Johnson & Johnson,Healthcare
+XOM,20,105.00,USD,Exxon Mobil,Energy
+RY.TO,20,130.00,CAD,Royal Bank of Canada,Financial Services
+ENB.TO,50,50.00,CAD,Enbridge,Energy
+XIC.TO,100,33.00,CAD,iShares Core S&P/TSX Capped Composite ETF,ETF

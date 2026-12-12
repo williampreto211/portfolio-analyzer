@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ── Personal data: never commit ─────────────────────────────────────────────
+# Your real holdings, cash, snapshots, imports and generated reports live here.
+private/
+# Secrets (API keys, bot tokens, email credentials)
+.env
+.env.*
+!.env.example
+# Local app state
+settings.json
+active_portfolio.json
+onboarding_state.json
+local_usage.json
+.update_check.json
+price_cache.json
+watcher_state.json
+icon_b64.py
+backtest_cache/holdings*
+*.pkl
+reports/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Generated app artifacts
+Portfolio Tracker.app/
+icons/
+.claude/

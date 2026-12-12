@@ -1,0 +1,9 @@
+# Where is the current price within its Bollinger Bands?
+# 0 = bottom band, 100 = top band, 50 = middle (SMA20)
+name: "Bollinger Position"
+description: "Position within Bollinger Bands (0-100). >85 = pushing upper band; <15 = pushing lower band."
+formula: "((close - (sma_20 - 2 * std_20)) / ((sma_20 + 2 * std_20) - (sma_20 - 2 * std_20))) * 100"
+threshold_high: 85
+threshold_low: 15
+interpretation_high: "🔴 Pushing upper Bollinger band — overbought short-term"
+interpretation_low: "🟢 Pushing lower Bollinger band — oversold short-term"

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-tracker"
+version = "1.0.0"
+description = "Local-first portfolio tracker — Streamlit + yfinance + 50+ pages of analytics"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Portfolio Analyzer contributors" }]
+keywords = ["portfolio", "investing", "streamlit", "yfinance", "canadian", "wealthsimple", "tfsa", "rrsp"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+  "streamlit>=1.36",
+  "yfinance>=0.2.40",
+  "pandas>=2.0",
+  "plotly>=5.20",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "Pillow>=10.0",
+  "qrcode>=7.4",
+]
+
+[project.optional-dependencies]
+ai      = ["anthropic>=0.39"]
+menubar = ["rumps>=0.4"]
+dev     = ["pytest>=7.0", "black>=24.0", "ruff>=0.1"]
+
+[project.urls]
+Homepage   = "https://github.com/yourname/portfolio-tracker"
+Repository = "https://github.com/yourname/portfolio-tracker"
+Issues     = "https://github.com/yourname/portfolio-tracker/issues"
+Changelog  = "https://github.com/yourname/portfolio-tracker/blob/main/CHANGELOG.md"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008"]   # line length, default args in calls
+
+[tool.black]
+line-length = 110
+target-version = ["py39", "py310", "py311"]

@@ -1,0 +1,9 @@
+# Example: % distance from 200-day SMA. Classic mean-reversion indicator.
+# Tickers stretched far above SMA200 tend to pull back; far below tend to bounce.
+name: "% from SMA200"
+description: "Distance from 200-day moving average as a percentage. Large absolute values suggest mean reversion."
+formula: "(close - sma_200) / sma_200 * 100"
+threshold_high: 30
+threshold_low: -25
+interpretation_high: "📉 Stretched ≥30% above SMA200 — historically mean-reverts within 6 months"
+interpretation_low: "📈 Crashed ≥25% below SMA200 — historically bounces within 3 months"

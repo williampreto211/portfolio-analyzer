@@ -1,0 +1,18 @@
+.venv
+__pycache__
+*.pyc
+.git
+.gitignore
+.DS_Store
+*.log
+*.out.log
+*.err.log
+private/
+.env
+icons/icon-*.png
+icons/AppIcon.icns
+Portfolio Tracker.app
+icon_b64.py
+landing/
+docs/
+launchagents/
